@@ -1,4 +1,5 @@
 from unittest.mock import Mock
+from services import stockholm_api
 
 import pytest
 import requests
@@ -26,7 +27,7 @@ def test_api_connection_errors(monkeypatch, api_error):
     def fake_get(*args, **kwargs):
         raise api_error("API kunde inte nås")
 
-    monkeypatch.setattr(main.requests, "get", fake_get)
+    monkeypatch.setattr(stockholm_api.requests, "get", fake_get)
 
     response = client.get(
         "/api/street",
@@ -46,7 +47,7 @@ def test_api_server_error(monkeypatch):
     )
 
     monkeypatch.setattr(
-        main.requests,
+        stockholm_api.requests,
         "get",
         lambda *args, **kwargs: fake_response
     )
@@ -70,7 +71,7 @@ def test_invalid_json(monkeypatch):
     )
 
     monkeypatch.setattr(
-        main.requests,
+        stockholm_api.requests,
         "get",
         lambda *args, **kwargs: fake_response
     )
@@ -94,7 +95,7 @@ def test_street_not_found(monkeypatch):
     }
 
     monkeypatch.setattr(
-        main.requests,
+        stockholm_api.requests,
         "get",
         lambda *args, **kwargs: fake_response
     )

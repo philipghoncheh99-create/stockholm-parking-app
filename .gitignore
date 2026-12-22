@@ -1,7 +1,17 @@
 venv/
+.venv/
+
+.env/
+env/
+.env.*
+
 __pycache__/
 *.pyc
 
 .vscode/
 
 *.db-journal
+
+pytest_cache/
+.coverage
+htmlcov/
