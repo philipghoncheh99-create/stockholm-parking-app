@@ -14,7 +14,7 @@ Web application built with Flask that displays Stockholm street cleaning schedul
 ## Tech Stack
 
 - Python
-- Flask
+- Flask --TODO change to fastapi
 - SQLite
 - JavaScript
 - Leaflet
